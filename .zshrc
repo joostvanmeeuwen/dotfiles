@@ -119,6 +119,11 @@ if [ -S "$BITWARDEN_SSH_SOCK" ]; then
     export SSH_AUTH_SOCK="$BITWARDEN_SSH_SOCK"
 fi
 
+# LM Studio CLI (lms), only where it is installed
+if [ -d "$HOME/.lmstudio/bin" ]; then
+    export PATH="$PATH:$HOME/.lmstudio/bin"
+fi
+
 # Must be sourced last so it sees all widgets defined above.
 [ -f ~/.zsh/.zsh-autosuggestions/zsh-autosuggestions.zsh ] && source ~/.zsh/.zsh-autosuggestions/zsh-autosuggestions.zsh
 [ -f ~/.zsh/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source ~/.zsh/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
