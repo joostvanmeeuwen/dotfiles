@@ -4,6 +4,8 @@ tap "shivammathur/php"
 brew "bat"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
+# Modern replacement for ls
+brew "eza"
 # Like neofetch, but much faster because written mostly in C
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find

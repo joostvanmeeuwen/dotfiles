@@ -23,8 +23,8 @@ autoload -Uz compinit
 }
 
 HISTFILE=~/.zsh_history
-HISTSIZE=10000
-SAVEHIST=10000
+HISTSIZE=50000
+SAVEHIST=50000
 
 setopt SHARE_HISTORY
 setopt HIST_IGNORE_DUPS
@@ -101,6 +101,9 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
+
+# Use fd for fzf file search (faster, respects .gitignore); fall back to fzf's default
+command -v fd &>/dev/null && export FZF_DEFAULT_COMMAND='fd --type f'
 
 source <(fzf --zsh)
 

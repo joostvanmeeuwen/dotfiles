@@ -31,7 +31,7 @@ install_base_packages() {
                 php-intl php-pdo php-mysqlnd php-pgsql php-opcache \
                 php-gd php-tokenizer php-bcmath \
                 golang python3-pip \
-                zoxide git-delta
+                zoxide git-delta eza
             ;;
         ubuntu|debian)
             sudo apt update
@@ -42,7 +42,7 @@ install_base_packages() {
                 php-intl php-pdo php-mysql php-pgsql php-opcache \
                 php-gd php-tokenizer php-bcmath \
                 golang-go python3-pip \
-                zoxide git-delta
+                zoxide git-delta eza
             ;;
         *)
             error "Unsupported OS: $OS"
