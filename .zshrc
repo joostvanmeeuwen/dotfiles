@@ -10,12 +10,17 @@ eval "$(starship init zsh)"
 # Non-existent entries are ignored, so this is safe on every machine.
 fpath=(~/.zfunc /opt/homebrew/share/zsh/site-functions $fpath)
 
+# Full compinit at most once per 24h, otherwise trust the cached dump.
+# (#q...) glob qualifiers only work with EXTENDED_GLOB enabled.
 autoload -Uz compinit
-if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
-  compinit
-else
-  compinit -C
-fi
+() {
+  setopt LOCAL_OPTIONS EXTENDED_GLOB
+  if [[ -n ~/.zcompdump(#qN.mh+24) ]]; then
+    compinit
+  else
+    compinit -C
+  fi
+}
 
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
@@ -74,12 +79,20 @@ if [[ -o interactive ]] && [[ -z "$HERDR_ENV" && -z "$TMUX" ]]; then
     fi
 fi
 
-[ -f ~/.zsh/.zsh-autosuggestions/zsh-autosuggestions.zsh ] && source ~/.zsh/.zsh-autosuggestions/zsh-autosuggestions.zsh
-[ -f ~/.zsh/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source ~/.zsh/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
+# nvm is lazy-loaded (sourcing it costs ~150ms per shell). The newest installed
+# node is put on PATH directly; `nvm` itself loads on first use.
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  _nvm_node_bin=($NVM_DIR/versions/node/*(N-/om[1]))
+  [[ -n "$_nvm_node_bin" ]] && path=("$_nvm_node_bin/bin" $path)
+  unset _nvm_node_bin
+  nvm() {
+    unfunction nvm
+    . "$NVM_DIR/nvm.sh"
+    [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
+    nvm "$@"
+  }
+fi
 
 # pnpm
 export PNPM_HOME="$HOME/.local/share/pnpm"
@@ -102,3 +115,7 @@ fi
 if [ -S "$BITWARDEN_SSH_SOCK" ]; then
     export SSH_AUTH_SOCK="$BITWARDEN_SSH_SOCK"
 fi
+
+# Must be sourced last so it sees all widgets defined above.
+[ -f ~/.zsh/.zsh-autosuggestions/zsh-autosuggestions.zsh ] && source ~/.zsh/.zsh-autosuggestions/zsh-autosuggestions.zsh
+[ -f ~/.zsh/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && source ~/.zsh/.zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

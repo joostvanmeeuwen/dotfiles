@@ -1,4 +1,3 @@
-/lazy/
-lazy-lock.json
-/session/
 *.log
+.vim/.netrwhist
+/nvim/lazy/
