@@ -10,3 +10,6 @@ status_indicators = "symbols"
 
 [keys]
 prefix = "ctrl+a"
+
+[ui.toast]
+delivery = "system"
