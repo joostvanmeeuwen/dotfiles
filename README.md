@@ -34,7 +34,8 @@ Re-running any script is safe — each step checks if it's already done.
 | `.tmux.conf` | `~/.tmux.conf` | Tmux: Catppuccin theme, custom keybinds |
 | `.vimrc` | `~/.vimrc` | Vim config |
 | `.vim/` | `~/.vim` | Vim colorschemes |
-| `.gitconfig` | `~/.gitconfig` | Git config |
+| `.gitconfig` | `~/.gitconfig` | Git config (SSH commit signing via Bitwarden agent) |
+| `.config/git/allowed_signers` | `~/.config/git/allowed_signers` | Trusted SSH signing keys for `git log --show-signature` |
 | `.config/starship.toml` | `~/.config/starship.toml` | Starship prompt |
 | `nvim/` | `~/.config/nvim` | LazyVim-based Neovim config |
 | `.config/ghostty/config` | `~/.config/ghostty/config` | Ghostty terminal config |
