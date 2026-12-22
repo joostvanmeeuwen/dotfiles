@@ -77,8 +77,6 @@ cask "jellyfin-media-player"
 cask "jetbrains-toolbox"
 # Open-source cross-platform alternative to AirDrop
 cask "localsend"
-# Software for Logitech devices
-cask "logi-options+"
 # Desktop sync client for Nextcloud software products
 cask "nextcloud"
 # Knowledge base that works on top of a local folder of plain text Markdown files
