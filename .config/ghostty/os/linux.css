@@ -1,0 +1,25 @@
+/* Hide the "new tab / new split" button. GTK CSS has no display:none, so collapse it. */
+headerbar splitbutton,
+headerbar splitbutton > button,
+headerbar splitbutton > menubutton,
+headerbar splitbutton > menubutton > button,
+headerbar splitbutton > separator {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  -gtk-icon-size: 0;
+}
+
+/* Hide the tab overview button. "box >" leaves the main menu's own toggle button alone. */
+headerbar box > button.toggle {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  -gtk-icon-size: 0;
+}

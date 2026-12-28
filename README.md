@@ -39,6 +39,7 @@ Re-running any script is safe — each step checks if it's already done.
 | `.config/starship.toml` | `~/.config/starship.toml` | Starship prompt |
 | `nvim/` | `~/.config/nvim` | LazyVim-based Neovim config |
 | `.config/ghostty/config` | `~/.config/ghostty/config` | Ghostty terminal config |
+| `.config/ghostty/os/linux.conf` | `~/.config/ghostty/os.conf` | Linux-only Ghostty overrides (smaller font) |
 | `.config/herdr/config.toml` | `~/.config/herdr/config.toml` | herdr multiplexer: `Ctrl+a` prefix, UI options |
 | `.config/systemd/user/gcr-ssh-agent.service` | `~/.config/systemd/user/gcr-ssh-agent.service` | Empty override to disable gcr-ssh-agent service (replaced by Bitwarden SSH) |
 | `.config/systemd/user/gcr-ssh-agent.socket` | `~/.config/systemd/user/gcr-ssh-agent.socket` | Empty override to disable gcr-ssh-agent socket |

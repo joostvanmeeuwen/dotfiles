@@ -66,6 +66,9 @@ if [[ "$OS" != "macos" ]]; then
   fi
 fi
 link_dotfile ".config/ghostty/config" ".config/ghostty/config"
+if [[ "$OS" != "macos" ]]; then
+  link_dotfile ".config/ghostty/os/linux.conf" ".config/ghostty/os.conf"
+fi
 link_dotfile ".config/herdr/config.toml" ".config/herdr/config.toml"
 
 info "Linking process finished!"
